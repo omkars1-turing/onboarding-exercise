@@ -1,0 +1,81 @@
+Table Supplier {
+  supplier_id varchar [pk]
+  name varchar [not null]
+  contact_email varchar
+  address varchar
+  city varchar
+  state varchar
+  zip_code varchar
+  country varchar
+}
+
+Table Product {
+  product_id varchar [pk]
+  name varchar [not null]
+  description text
+  supplier_id varchar
+  unit_price decimal [not null]
+}
+
+Table User {
+  user_id varchar [pk]
+  first_name varchar
+  last_name varchar
+  email varchar [unique]
+  address varchar
+  city varchar
+  state varchar
+  zip_code varchar
+  country varchar
+}
+
+Table PurchaseOrder {
+  purchase_order_id varchar [pk]
+  supplier_id varchar
+  order_date date [not null]
+  status varchar
+}
+
+Table PurchaseOrderItem {
+  po_item_id varchar [pk]
+  purchase_order_id varchar
+  product_id varchar
+  quantity int [not null]
+  unit_cost decimal [not null]
+}
+
+Table SalesOrder {
+  sales_order_id varchar [pk]
+  user_id varchar
+  order_date date [not null]
+  status varchar
+  payment_method varchar
+  cancel_reason varchar
+}
+
+Table SalesOrderItem {
+  so_item_id varchar [pk]
+  sales_order_id varchar
+  product_id varchar
+  quantity int [not null]
+}
+
+Table Shipping {
+  shipping_id varchar [pk]
+  sales_order_id varchar
+  address varchar
+  estimate_deliver_date date
+  real_deliver_date date
+  method varchar
+  tracking_number varchar
+  status varchar
+}
+
+Ref: Product.supplier_id > Supplier.supplier_id
+Ref: PurchaseOrder.supplier_id > Supplier.supplier_id
+Ref: PurchaseOrderItem.purchase_order_id > PurchaseOrder.purchase_order_id
+Ref: PurchaseOrderItem.product_id > Product.product_id
+Ref: SalesOrder.user_id > User.user_id
+Ref: SalesOrderItem.sales_order_id > SalesOrder.sales_order_id
+Ref: SalesOrderItem.product_id > Product.product_id
+Ref: Shipping.sales_order_id > SalesOrder.sales_order_id
