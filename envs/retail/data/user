@@ -1,0 +1,9 @@
+user_id,first_name,last_name,email,address,city,state,zip_code,country
+USR001,John,Doe,john.doe@email.com,12 Elm St,Boston,MA,02101,USA
+USR002,Jane,Smith,jane.smith@email.com,45 Oak Rd,Denver,CO,80201,USA
+USR003,Michael,Brown,michael.brown@email.com,78 Pine Ln,Seattle,WA,98102,USA
+USR004,Emily,Davis,emily.davis@email.com,90 Maple Ave,Austin,TX,73344,USA
+USR005,David,Wilson,david.wilson@email.com,23 Cedar St,Chicago,IL,60610,USA
+USR006,Sarah,Lee,sarah.lee@email.com,66 Birch Blvd,San Jose,CA,95112,USA
+USR007,Chris,Martin,chris.martin@email.com,11 Lake View,Orlando,FL,32801,USA
+USR008,Anna,Lopez,anna.lopez@email.com,39 Hill Rd,Phoenix,AZ,85001,USA

@@ -1,0 +1,6 @@
+supplier_id,name,contact_email,address,city,state,zip_code,country
+SUP001,Global Tech Supplies,contact@globaltech.com,123 Tech Way,San Jose,CA,95110,USA
+SUP002,Fresh Farm Foods,sales@freshfarm.com,45 Green Rd,Austin,TX,73301,USA
+SUP003,Office Essentials Inc,info@officeessentials.com,78 Market St,Chicago,IL,60601,USA
+SUP004,Home Goods Co,support@homegoods.com,90 Home Ave,Seattle,WA,98101,USA
+SUP005,Fashion Hub Ltd,orders@fashionhub.com,12 Style Blvd,New York,NY,10001,USA
