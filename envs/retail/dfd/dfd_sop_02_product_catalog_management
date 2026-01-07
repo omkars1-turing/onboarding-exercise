@@ -1,0 +1,10 @@
+DFD 02 — Product Catalog Management
+
+Actor: Product Manager
+Process: Manage Product Catalog
+
+Flows:
+
+Product Manager → Manage Product Catalog
+Manage Product Catalog → Product
+Manage Product Catalog → Supplier (validate)

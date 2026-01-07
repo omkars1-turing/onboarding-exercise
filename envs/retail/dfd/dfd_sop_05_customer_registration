@@ -1,0 +1,9 @@
+DFD 05 — Customer Registration
+
+Actor: Customer
+Process: Register Customer
+
+Flows:
+
+Customer → Register Customer
+Register Customer → User

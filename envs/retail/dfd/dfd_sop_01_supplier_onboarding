@@ -1,0 +1,9 @@
+DFD 01 — Supplier Onboarding
+
+Actor: Procurement Team
+Process: Onboard Supplier
+
+Flows:
+
+Procurement Team → Onboard Supplier
+Onboard Supplier → Supplier (create record)

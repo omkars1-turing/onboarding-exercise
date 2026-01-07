@@ -1,0 +1,10 @@
+DFD 04 — Inventory Receiving
+
+Actor: Warehouse Team
+Process: Receive Inventory
+
+Flows:
+
+Warehouse Team → Receive Inventory
+Receive Inventory → PurchaseOrder (update status)
+Receive Inventory → PurchaseOrderItem

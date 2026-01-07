@@ -1,0 +1,12 @@
+DFD 03 — Purchase Order Creation
+
+Actor: Inventory System
+Process: Create Purchase Order
+
+Flows:
+
+Inventory System → Create Purchase Order
+Create Purchase Order → PurchaseOrder
+Create Purchase Order → PurchaseOrderItem
+Create Purchase Order → Supplier (reference)
+Create Purchase Order → Product (reference)
