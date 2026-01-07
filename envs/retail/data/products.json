@@ -1,0 +1,23 @@
+{
+  "PRD001": {
+    "product_id": "PRD001",
+    "name": "Laptop",
+    "description": "15-inch laptop",
+    "supplier_id": "SUP001",
+    "unit_price": "1200.00"
+  },
+  "PRD002": {
+    "product_id": "PRD002",
+    "name": "Mouse",
+    "description": "Wireless mouse",
+    "supplier_id": "SUP001",
+    "unit_price": "25.00"
+  },
+  "PRD003": {
+    "product_id": "PRD003",
+    "name": "Keyboard",
+    "description": "Mechanical keyboard",
+    "supplier_id": "SUP002",
+    "unit_price": "75.00"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "PO001": {
+    "purchase_order_id": "PO001",
+    "supplier_id": "SUP001",
+    "order_date": "2025-01-10",
+    "status": "CREATED"
+  },
+  "PO002": {
+    "purchase_order_id": "PO002",
+    "supplier_id": "SUP002",
+    "order_date": "2025-01-11",
+    "status": "RECEIVED"
+  }
+}

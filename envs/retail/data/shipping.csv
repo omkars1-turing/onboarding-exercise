@@ -1,9 +1,0 @@
-shipping_id,sales_order_id,address,estimate_deliver_date,real_deliver_date,method,tracking_number,status
-SHP001,SO001,12 Elm St Boston MA,2025-01-15,2025-01-15,Standard,TRK1001,DELIVERED
-SHP002,SO002,45 Oak Rd Denver CO,2025-01-16,,Express,TRK1002,IN_TRANSIT
-SHP003,SO003,78 Pine Ln Seattle WA,2025-01-17,2025-01-17,Standard,TRK1003,DELIVERED
-SHP004,SO004,90 Maple Ave Austin TX,2025-01-18,,Standard,TRK1004,RETURNED
-SHP005,SO005,23 Cedar St Chicago IL,2025-01-19,,Standard,TRK1005,PENDING
-SHP006,SO006,66 Birch Blvd San Jose CA,2025-01-20,,Express,TRK1006,IN_TRANSIT
-SHP007,SO007,11 Lake View Orlando FL,2025-01-21,,Standard,TRK1007,IN_TRANSIT
-SHP008,SO008,39 Hill Rd Phoenix AZ,2025-01-22,2025-01-22,Standard,TRK1008,DELIVERED

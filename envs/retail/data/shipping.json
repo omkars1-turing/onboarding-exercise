@@ -1,0 +1,22 @@
+{
+  "SHP001": {
+    "shipping_id": "SHP001",
+    "sales_order_id": "SO001",
+    "address": "12 Elm St Boston MA",
+    "estimate_deliver_date": "2025-01-20",
+    "real_deliver_date": "2025-01-20",
+    "method": "Standard",
+    "tracking_number": "TRK1001",
+    "status": "DELIVERED"
+  },
+  "SHP002": {
+    "shipping_id": "SHP002",
+    "sales_order_id": "SO002",
+    "address": "45 Oak Rd Denver CO",
+    "estimate_deliver_date": "2025-01-21",
+    "real_deliver_date": "",
+    "method": "Standard",
+    "tracking_number": "TRK1002",
+    "status": "CANCELLED"
+  }
+}

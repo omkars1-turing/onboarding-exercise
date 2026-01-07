@@ -1,9 +1,0 @@
-DFD 07 — Order Cancellation
-
-Actor: Customer Support
-Process: Cancel Order
-
-Flows:
-
-Customer Support → Cancel Order
-Cancel Order → SalesOrder (update status)

@@ -1,0 +1,16 @@
+{
+  "POI001": {
+    "po_item_id": "POI001",
+    "purchase_order_id": "PO001",
+    "product_id": "PRD001",
+    "quantity": "5",
+    "unit_cost": "1100.00"
+  },
+  "POI002": {
+    "po_item_id": "POI002",
+    "purchase_order_id": "PO002",
+    "product_id": "PRD003",
+    "quantity": "10",
+    "unit_cost": "70.00"
+  }
+}

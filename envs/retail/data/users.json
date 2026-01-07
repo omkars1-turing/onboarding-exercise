@@ -1,0 +1,35 @@
+{
+  "USR001": {
+    "user_id": "USR001",
+    "first_name": "John",
+    "last_name": "Doe",
+    "email": "john.doe@email.com",
+    "address": "12 Elm St",
+    "city": "Boston",
+    "state": "MA",
+    "zip_code": "02101",
+    "country": "USA"
+  },
+  "USR002": {
+    "user_id": "USR002",
+    "first_name": "Jane",
+    "last_name": "Smith",
+    "email": "jane.smith@email.com",
+    "address": "45 Oak Rd",
+    "city": "Denver",
+    "state": "CO",
+    "zip_code": "80201",
+    "country": "USA"
+  },
+  "USR003": {
+    "user_id": "USR003",
+    "first_name": "Alice",
+    "last_name": "Brown",
+    "email": "alice.brown@email.com",
+    "address": "78 Pine Ave",
+    "city": "Seattle",
+    "state": "WA",
+    "zip_code": "98101",
+    "country": "USA"
+  }
+}

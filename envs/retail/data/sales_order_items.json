@@ -1,0 +1,14 @@
+{
+  "SOI001": {
+    "so_item_id": "SOI001",
+    "sales_order_id": "SO001",
+    "product_id": "PRD001",
+    "quantity": "1"
+  },
+  "SOI002": {
+    "so_item_id": "SOI002",
+    "sales_order_id": "SO002",
+    "product_id": "PRD002",
+    "quantity": "2"
+  }
+}

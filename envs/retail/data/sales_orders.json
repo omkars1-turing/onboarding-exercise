@@ -1,0 +1,18 @@
+{
+  "SO001": {
+    "sales_order_id": "SO001",
+    "user_id": "USR001",
+    "order_date": "2025-01-15",
+    "status": "PLACED",
+    "payment_method": "CARD",
+    "cancel_reason": ""
+  },
+  "SO002": {
+    "sales_order_id": "SO002",
+    "user_id": "USR002",
+    "order_date": "2025-01-16",
+    "status": "CANCELLED",
+    "payment_method": "UPI",
+    "cancel_reason": "Customer changed mind"
+  }
+}

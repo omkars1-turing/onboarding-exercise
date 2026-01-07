@@ -1,0 +1,22 @@
+{
+  "SUP001": {
+    "supplier_id": "SUP001",
+    "name": "ABC Supplies",
+    "contact_email": "contact@abc.com",
+    "address": "10 Industrial Way",
+    "city": "Chicago",
+    "state": "IL",
+    "zip_code": "60601",
+    "country": "USA"
+  },
+  "SUP002": {
+    "supplier_id": "SUP002",
+    "name": "Global Traders",
+    "contact_email": "sales@global.com",
+    "address": "22 Market St",
+    "city": "San Jose",
+    "state": "CA",
+    "zip_code": "95101",
+    "country": "USA"
+  }
+}

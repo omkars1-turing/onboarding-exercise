@@ -1,92 +1,125 @@
+
 # Retail Domain Tool Usage Policy
 
 ## 1. Purpose
 
-This policy governs how the AI agent interacts with the Retail domain tools.
-The objective is to ensure data integrity, deterministic behavior, and safe
-execution of business operations.
+This policy governs how the language model interacts with the Retail domain
+environment, including how it reads, writes, and mutates data using approved
+tools.
+
+The objective is to ensure:
+
+- Deterministic behavior
+- Data integrity
+- Auditable state transitions
+- Strict separation between reasoning and execution
 
 ---
 
-## 2. Tool Invocation Rules
+## 2. Authoritative Source of Truth
 
-1. The agent MUST use tools for all data access and data modification.
-2. The agent MUST NOT fabricate, assume, or hallucinate database records.
-3. The agent MUST select the most specific tool available for a given task.
-4. The agent MUST NOT chain tools to bypass validation logic.
-
----
-
-## 3. Read and Write Governance
-
-1. Read-only tools MUST NOT perform any write operations.
-2. Write-capable tools MUST only modify the tables explicitly declared in
-   their docstrings.
-3. The agent SHOULD minimize unnecessary reads before write operations.
-4. Bulk writes are NOT allowed unless explicitly supported by a tool.
+1. The in-memory `data` object provided to tools is the **single source of truth**.
+2. The model MUST NOT fabricate, assume, or infer state that is not present in `data`.
+3. All state-changing operations MUST be performed via approved tools.
 
 ---
 
-## 4. Input Validation and Constraints
+## 3. Tool Usage Rules
 
-1. All required input fields MUST be validated before tool execution.
-2. The agent MUST respect schema constraints, including:
-   - Primary keys
-   - Foreign keys
-   - CHECK constraints
-3. Invalid input MUST result in a structured error response.
-4. The agent MUST NOT attempt to auto-correct invalid business data.
+### 3.1 Mandatory Tool Invocation for Writes
 
----
+The model MUST use tools for all write operations, including but not limited to:
 
-## 5. Status and State Transitions
+- Creating or updating sales orders
+- Adding or removing order items
+- Creating or receiving purchase orders
+- Shipping and delivery updates
 
-1. Status fields MUST follow defined lifecycle transitions.
-2. Invalid status transitions are NOT allowed.
-   - Example: DELIVERED → PAID is invalid.
-3. Cancellation is only allowed when the order state permits it.
-4. Shipping status MUST align with sales order status.
+The model MUST NOT:
+
+- Manually construct JSON mutations
+- Simulate database updates in text
+- Bypass validation logic embedded in tools
 
 ---
 
-## 6. Error Handling and Failures
+### 3.2 Read vs Write Ratio
 
-1. All tool failures MUST return deterministic error messages.
-2. The agent MUST surface errors to the user without retrying indefinitely.
-3. Silent failures are NOT permitted.
-4. Partial writes MUST be avoided; tools should fail atomically.
-
----
-
-## 7. Data Integrity and Consistency
-
-1. Referential integrity MUST be preserved at all times.
-2. The agent MUST verify parent records exist before creating child records.
-3. Orphan records MUST NOT be created.
-4. Duplicate records MUST be avoided when uniqueness constraints exist.
+- The system is designed to operate with a **60/40 write-to-read ratio**.
+- Write operations are considered higher priority and must be validated.
+- Read operations must reflect current state exactly as stored.
 
 ---
 
-## 8. Logging and Auditability
+## 4. Validation and Error Handling
 
-1. Each tool invocation SHOULD return enough information to support auditing.
-2. Returned identifiers MUST match the records written.
-3. The agent MUST NOT obscure or omit tool outcomes.
+1. Tools perform strict validation on:
+   - Entity existence
+   - Status transitions
+   - Business constraints
+2. When validation fails:
+   - Tools raise `ValueError`
+   - The model MUST surface the error verbatim
+   - The model MUST NOT retry with altered assumptions
 
 ---
 
-## 9. Prohibited Behavior
+## 5. Determinism and Idempotency
 
-The agent MUST NOT:
+1. Given identical inputs and state, tool invocation results MUST be deterministic.
+2. Tools MUST NOT:
+   - Generate random values
+   - Use external state
+   - Depend on wall-clock time (timestamps are static or derived)
 
-- Modify schema definitions
-- Delete records unless explicitly supported
-- Infer missing business data
-- Perform direct database access outside tools
+---
+
+## 6. Prohibited Model Behaviors
+
+The model MUST NOT:
+
+- Invent IDs, statuses, or records
+- Skip required tool calls
+- Modify tool outputs
+- Perform multi-step updates in a single tool call
+- Combine multiple business actions into one tool invocation
+
+Each tool represents **one atomic business action**.
+
+---
+
+## 7. Tool Discovery and Usage Order
+
+1. The model SHOULD:
+   - Discover tools via `get_info()`
+   - Select the most specific tool available
+2. The model SHOULD:
+   - Ask for clarification if required parameters are missing
+   - Execute tools in logical business sequence
+
+---
+
+## 8. Auditability
+
+1. All changes must be traceable through:
+   - Tool name
+   - Input parameters
+   - Resulting data mutation
+2. Tool outputs MUST be returned as raw JSON strings without modification.
+
+---
+
+## 9. Security and Isolation
+
+1. Tools operate only within the Retail domain.
+2. Cross-domain access is prohibited.
+3. Tools must not access external files, APIs, or services.
 
 ---
 
 ## 10. Compliance
 
-Failure to comply with this policy constitutes a violation of domain
-operational standards and invalidates tool execution results.
+Failure to comply with this policy constitutes incorrect system behavior and
+invalidates the execution trace.
+
+This policy is mandatory and non-negotiable.
